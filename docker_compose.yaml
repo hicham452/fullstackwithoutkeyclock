@@ -1,0 +1,31 @@
+version: '3'
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: PAIE
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "Ad16.*"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d
+    ports:
+      - 5434:5432
+  backend:
+    build:
+      context: ./backendcommand
+      dockerfile: Dockerfile
+    ports:
+      - 3000:3000
+    depends_on:
+      - db
+  angularapp:
+    build:
+      context: ./frontendcommand
+      dockerfile: Dockerfile
+    ports:
+      - 80:80
+    depends_on:
+      - backend
+volumes:
+  pgdata:      
