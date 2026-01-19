@@ -7,6 +7,7 @@ import { DxToolbarModule } from 'devextreme-angular/ui/toolbar';
 import { AuthService, IUser } from '../../services';
 import { UserPanelComponent } from '../user-panel/user-panel.component';
 import { ThemeSwitcherComponent } from '../theme-switcher/theme-switcher.component';
+import { KeycloakService } from 'keycloak-angular';
 
 @Component({
   selector: 'app-header',
@@ -34,22 +35,22 @@ export class HeaderComponent implements OnInit {
 
   user: IUser | null = { email: '' };
 
-  userMenuItems = [{
+  userMenuItems = [/* {
     text: 'Profile',
     icon: 'user',
     onClick: () => {
       this.router.navigate(['/profile']);
     }
-  },
+  }, */
   {
     text: 'Logout',
     icon: 'runner',
     onClick: () => {
-      this.authService.logOut();
+      this.keyclockService.logout();
     }
   }];
 
-  constructor(private authService: AuthService, private router: Router) { }
+  constructor(private authService: AuthService, private router: Router,private keyclockService : KeycloakService) { }
 
   ngOnInit() {
     this.authService.getUser().then((e) => this.user = e.data);

@@ -23,6 +23,8 @@
     "@angular/router": "^17.3.0",
     "devextreme": "24.2.12",
     "devextreme-angular": "24.2.12",
+    "keycloak-angular": "^15.3.0",
+    "keycloak-js": "^25.0.6",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.14.3"
